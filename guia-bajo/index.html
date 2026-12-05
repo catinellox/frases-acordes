@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bajo: guía de estudio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sala de ensayo, pizarra de profe: directo y claro.
+   IDEA: el mástil del bajo y la rueda de quintas son la página; cada lección los muestra en vivo.
+   PICTURE: rueda giratoria y mástil de 17 trastes con formas de color.
+   COLOUR and TYPE: arce cálido, rojo marcador (notas), azul/verde para 3ª/5ª, ámbar para 3m; Barlow Condensed + Inter.
+   LAYOUT: barra de lecciones en orden de estudio, selector de tonalidad compartido, lección a todo ancho. */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#15130f);--ink:light-dark(#1d1b18,#f1ece3);--mute:light-dark(#6b655c,#a8a093);
+--line:light-dark(#e4ded3,#332e27);--wood:light-dark(#f1e2c8,#3a2c1d);--wood2:light-dark(#e6d1ad,#4a3824);--fret:light-dark(#a39886,#8a7a64);
+--str:light-dark(#6d665c,#c9bfae);--card:light-dark(#fff,#1e1b16);--cell:light-dark(#f2eee7,#28241e);--soft:light-dark(#fff8e1,#2c2615);
+--ringM:light-dark(#fdf3d8,#3a3220);--ringm:light-dark(#e9eef6,#26303d);--ringd:light-dark(#ededed,#2a2a2a);--red:#d32f2f;--blue:#1565c0;--green:#2e7d32;--amber:#ffd54f;--gold:#f6c945;
+--f1:#c62828;--f2:#1565c0;--f3:#2e7d32;--f4:#7b1fa2;--f5:#ef6c00;--d2:#6a1b9a;--d1:#ef6c00;--d4:#00838f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1400px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{padding-top:22px}
+h1,h2,h3{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4vw,46px)}h2{font-size:30px;margin:0 0 6px}h3{font-size:22px;margin:18px 0 8px}
+.sub{color:var(--mute);margin:4px 0 0}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-top:14px}
+nav.tabs .in{display:flex;gap:4px;overflow-x:auto;padding:8px 0}
+nav.tabs a{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:22px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;border:2px solid transparent}
+nav.tabs a span{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--cell);font-size:12px}
+nav.tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
+nav.tabs a[aria-current=page] span{background:var(--red);color:#fff}
+section.lesson{display:none;padding:22px 0 40px}section.lesson.on{display:block}
+.keys,.seg,.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.keys button,.seg button{min-width:50px;min-height:44px;padding:0 12px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:700 18px "Barlow Condensed",sans-serif;cursor:pointer}
+.keys button small{display:block;font:500 11px Inter;color:var(--mute)}
+.keys button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}.keys button[aria-pressed=true] small{color:#ffe1e1}
+.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chips button{min-height:40px;padding:0 14px;border-radius:20px;border:2px solid var(--c,var(--line));background:var(--card);color:var(--c,var(--ink));font:600 14px Inter;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--c,var(--ink));color:#fff}
+button:focus-visible,a:focus-visible,.card:focus-visible{outline:3px solid #1565c0;outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.tog{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mute);min-height:40px}
+.tog input{width:20px;height:20px;accent-color:var(--red)}
+select{font:500 15px Inter;min-height:40px;padding:0 10px;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.scroll{overflow-x:auto}
+.neck{min-width:980px;height:360px;position:relative}.neck.sm{height:330px}
+.neck svg{position:absolute;inset:0;width:100%;height:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c,var(--line));border-radius:12px;padding:12px}
+.card h4{margin:0;font:700 22px "Barlow Condensed",sans-serif;color:var(--c,var(--ink))}
+.card p{margin:2px 0 0;font-size:13px;color:var(--mute)}
+.card svg{width:100%;height:auto;display:block;margin-top:6px}
+.card.click{cursor:pointer}.card.on{box-shadow:0 0 0 3px var(--c)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.wheelwrap{max-width:560px}
+.wheel text{pointer-events:none}.wheel path{cursor:pointer}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0 10px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--mute);white-space:nowrap}
+td.n{white-space:nowrap}
+.pill{display:inline-block;padding:1px 8px;border-radius:5px;font-weight:700;font-size:13px;color:#1d1b18}
+.pill.t{background:#eceff1;border:1px solid #90a4ae}.pill.m{background:var(--amber);border:1px solid #c49000}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0}
+.chain .nt{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:700 22px "Barlow Condensed";border:2.5px solid var(--red);color:var(--red);background:var(--card)}
+.chain .nt.root{background:var(--red);color:#fff;border-color:#222}.chain .nt.mroot{border-width:5px}
+.chain .lk{display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--mute);min-width:44px}
+.chain .deg{display:block;text-align:center;font-size:13px;font-weight:700}
+.chords{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.chords div{border-radius:10px;padding:8px 4px;text-align:center;background:var(--cell);border-bottom:5px solid var(--c)}
+.chords b{display:block;font:700 24px "Barlow Condensed"}.chords small{color:var(--mute);font-size:12px}
+.box{background:var(--soft);border-left:4px solid var(--gold);padding:10px 14px;margin:12px 0;border-radius:0 8px 8px 0}
+.warn{background:light-dark(#ffebee,#2d1717);border-left:4px solid var(--red);padding:10px 14px;margin:12px 0;border-radius:0 8px 8px 0}
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;max-width:720px}
+.quiz .q{font:700 26px "Barlow Condensed";margin:4px 0 12px}
+.quiz .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.quiz .opts button{min-height:52px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 17px Inter;cursor:pointer}
+.quiz .opts button.ok{background:var(--green);color:#fff;border-color:var(--green)}.quiz .opts button.no{background:var(--red);color:#fff;border-color:var(--red)}
+.quiz .fb{min-height:24px;margin-top:10px;font-size:15px}
+.score{font:700 20px "Barlow Condensed";color:var(--mute)}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);font:600 15px Inter;cursor:pointer}
+.routine label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.routine input{width:22px;height:22px;margin-top:2px;accent-color:var(--green)}
+.legend{display:flex;flex-wrap:wrap;gap:12px 22px;font-size:14px;color:var(--mute);margin:8px 0}
+.legend span{display:flex;align-items:center;gap:8px}
+.dot{width:22px;height:22px;border-radius:50%;display:inline-block}
+.note{font-size:14px;color:var(--mute);max-width:75ch}
+ul{padding-left:20px}li{margin:3px 0}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}.chords{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){.quiz .opts{grid-template-columns:minmax(0,1fr)}table{font-size:13px}}
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <h1>Bajo: guía de estudio</h1>
+  <p class="sub">Círculo de quintas, tríadas, pentatónicas y relación de terceras, en orden de estudio. Elige una lección.</p>
+</header>
+<nav class="tabs"><div class="in wrap" id="tabs"></div></nav>
+<main class="wrap">
+
+<section class="lesson" id="diapason">
+  <h2>1 · El diapasón</h2>
+  <p class="note">El bajo está afinado en cuartas: mismo traste en la cuerda siguiente = una 4ª arriba (un paso antihorario en el círculo). Toca cualquier nota del mástil para usarla como raíz y ver los intervalos a su alrededor.</p>
+  <div class="scroll"><div class="neck sm"><svg id="ivsvg" role="img" aria-label="Mapa de intervalos"></svg></div></div>
+  <div class="legend"><span><i class="dot" style="background:var(--red);border:2px solid #222"></i> Raíz</span><span><i class="dot" style="border:3px solid var(--blue)"></i> Terceras</span><span><i class="dot" style="border:3px solid var(--green)"></i> Quinta</span><span><i class="dot" style="border:3px solid #7b1fa2"></i> Séptimas</span></div>
+  <div class="two">
+    <div><h3>Intervalos</h3><table id="ivtbl"></table></div>
+    <div><h3>Traste de cada tónica</h3><table id="frtbl"></table><p class="note">Súmale 12 para la octava. La columna D sirve también para la 4ª cuerda en drop D.</p></div>
+  </div>
+</section>
+
+<section class="lesson" id="circulo">
+  <h2>2 · El círculo de quintas</h2>
+  <p class="note">Toca una tonalidad en el anillo interior para girar la ventana. Horario = quintas (suma ♯), antihorario = cuartas (suma ♭).</p>
+  <div class="two">
+    <div class="wheelwrap"><svg class="wheel" id="wheel" viewBox="-130 -130 260 260" role="img" aria-label="Círculo de quintas"></svg></div>
+    <div id="cinfo"></div>
+  </div>
+  <h3>Cómo usar tu rueda en 4 pasos</h3>
+  <ol><li>Identifica la tónica de la canción (donde "descansa").</li><li>Gira el disco hasta dejarla al centro de la fila inferior.</li><li>Lee los 7 acordes de la ventana; lo de fuera es prestado o cromático.</li><li>Da vuelta la rueda y lee la escala en clave de fa.</li></ol>
+</section>
+
+<section class="lesson" id="triadas">
+  <h2>3 · Tríadas</h2>
+  <p class="note">Tónica + tercera + quinta. Mayor → menor: baja la 3ª. Menor → disminuida: baja la 5ª. Dedo 2, 1 y 4 = con qué dedo pisas la tónica.</p>
+  <div class="seg" id="ttypes"></div>
+  <div class="keys" id="troots"></div>
+  <div class="bar"><div class="chips" id="tchips"></div><label class="tog">Etiqueta <select id="tlab"><option value="note">Nota</option><option value="role">Función</option><option value="finger">Dedo</option></select></label></div>
+  <div class="scroll"><div class="neck"><svg id="tsvg" role="img" aria-label="Tríada en el mástil"></svg></div></div>
+  <div class="legend"><span><i class="dot" style="background:var(--red);border:2px solid #222"></i> Tónica</span><span><i class="dot" style="border:3px solid var(--blue)"></i> Tercera</span><span><i class="dot" style="border:3px solid var(--green)"></i> Quinta</span></div>
+  <div class="grid" id="tforms"></div>
+  <p class="note">El número junto a cada nota es el dedo (1 índice … 4 meñique). Un asterisco: la nota cae fuera de la caja de 4 trastes; estira o desplaza.</p>
+  <div id="tform"></div>
+</section>
+
+<section class="lesson" id="pentatonicas">
+  <h2>4 · Pentatónicas</h2>
+  <p class="note">Cinco notas (1 2 3 5 6 de la mayor = 1 ♭3 4 5 ♭7 de la relativa menor) en cinco formas que se encadenan. Cada forma se nombra por la nota con que parte en la cuerda A.</p>
+  <div class="keys pkeys"></div>
+  <div class="bar"><div class="chips" id="pchips"></div><label class="tog"><input type="checkbox" id="pblue" checked> Nota blue</label><label class="tog"><input type="checkbox" id="pdeg"> Grados</label></div>
+  <div class="scroll"><div class="neck"><svg id="psvg" role="img" aria-label="Pentatónica en el mástil"></svg></div></div>
+  <div class="grid" id="pforms"></div>
+</section>
+
+<section class="lesson" id="terceras">
+  <h2>5 · Relación de terceras entre digitaciones</h2>
+  <p class="note">En cada forma se tocan dos notas por cuerda. La distancia entre ellas es siempre <span class="pill t">T</span> (un tono = 2 trastes) o <span class="pill m">3m</span> (tercera menor = 3 trastes). Nunca una tercera mayor.</p>
+  <div class="keys pkeys"></div>
+  <div class="seg" id="tview"></div>
+  <div class="chain" id="chain"></div>
+  <div class="grid" id="terforms"></div>
+  <h3>Cada cuerda recorre la escala</h3>
+  <p class="note">Elige una cuerda: de forma 1 a 5, sus distancias siguen la misma cadena de la escala, solo que empezando en otra nota.</p>
+  <div class="seg" id="strsel"></div>
+  <div id="strchain"></div>
+  <h3>Tabla de las 5 formas</h3>
+  <div class="scroll"><table id="tertbl"></table></div>
+  <h3>Pizarra comprobada</h3>
+  <div class="scroll"><table id="photo"></table></div>
+  <div class="warn"><b>Corrección.</b> En la columna A la pizarra dice IIIM para la cuerda A, pero A → C son 3 semitonos (3 trastes): es <b>IIIm</b>.</div>
+  <div class="box"><b>¿Dónde está la tercera mayor?</b> Al juntar dos T seguidas (C → D → E = 4 semitonos). Por eso dentro de cada forma aparece la tríada mayor de la tónica (C–E–G) y la menor de la relativa (A–C–E).</div>
+</section>
+
+<section class="lesson" id="armonia">
+  <h2>6 · Armonía aplicada</h2>
+  <div class="keys pkeys"></div>
+  <div id="arm"></div>
+</section>
+
+<section class="lesson" id="practica">
+  <h2>7 · Práctica</h2>
+  <div class="two">
+    <div>
+      <div class="seg" id="qtype"></div>
+      <div class="quiz"><div class="score" id="qscore">0 / 0</div><div class="q" id="qq"></div><div class="opts" id="qopts"></div><div class="fb" id="qfb"></div>
+      <button class="btn" id="qnext" type="button" style="margin-top:10px">Siguiente pregunta</button></div>
+    </div>
+    <div class="routine">
+      <h3 style="margin-top:0">Rutina de 20 minutos</h3>
+      <div id="rout"></div>
+      <button class="btn" id="rreset" type="button" style="margin-top:12px">Reiniciar rutina</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+{
+// ---------- teoría ----------
+const LET="CDEFGAB",NAT=[0,2,4,5,7,9,11],ACC={"-2":"♭♭","-1":"♭","0":"","1":"♯","2":"♯♯"};
+const parse=n=>{const li=LET.indexOf(n[0]);const a=n.slice(1);const acc=(a.match(/♯/g)||[]).length-(a.match(/♭/g)||[]).length;return[li,((NAT[li]+acc)%12+12)%12]};
+const spell=(li,pc)=>{let d=((pc-NAT[li%7])%12+12)%12;if(d>6)d-=12;return LET[li%7]+ACC[d]};
+const pcOf=n=>parse(n)[1];
+const MAJ=[2,2,1,2,2,2,1],MIN=[2,1,2,2,1,2,2];
+function scale(t,st=MAJ){let[li,pc]=parse(t);const o=[];for(let i=0;i<7;i++){o.push(spell(li+i,pc));pc=(pc+st[i])%12}return o}
+const above=(n,l,s)=>{const[li,pc]=parse(n);return spell(li+l,(pc+s)%12)};
+const Q3={"4,7":"","3,7":"m","3,6":"°"},Q4={"4,7,11":"maj7","3,7,10":"m7","4,7,10":"7","3,6,10":"m7♭5"};
+function diat(t,st=MAJ,sev=false){const sc=scale(t,st),p=sc.map(pcOf);return sc.map((n,i)=>n+(sev?Q4:Q3)[(sev?[2,4,6]:[2,4]).map(k=>((p[(i+k)%7]-p[i])%12+12)%12).join(",")])}
+const CIRCLE=["C","G","D","A","E","B","F♯","D♭","A♭","E♭","B♭","F"];
+const sig=t=>{const sc=scale(t);const s=sc.join("").split("♯").length-1,f=sc.join("").split("♭").length-1;return s?s+"♯":f?f+"♭":"0"};
+const relm=t=>scale(t)[5];
+const flat7=t=>{const[li,pc]=parse(scale(t)[6]);return spell(li,(pc+11)%12)};
+const SPC=[4,9,2,7],SNM=["E","A","D","G"],SOFF=[0,5,10,15],NF=17;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const st={key:0,pform:0,pblue:true,pdeg:false,tview:"note",tstr:1,ttype:"mayor",troot:5,tshape:"",tlab:"note",ivs:0,ivf:5,qt:"mix"};
+try{const k=localStorage.getItem("bajo.key");if(k!==null)st.key=+k}catch(e){}
+// nombre de nota por pc según la tonalidad elegida
+const nm=pc=>{const sc=scale(CIRCLE[st.key]);const f=sc.find(n=>pcOf(n)===pc);if(f)return f;const fl=CIRCLE[st.key].includes("♭")||CIRCLE[st.key]==="F";return(fl?["C","D♭","D","E♭","E","F","G♭","G","A♭","A","B♭","B"]:["C","C♯","D","D♯","E","F","F♯","G","G♯","A","A♯","B"])[pc]};
+
+// ---------- mástil genérico ----------
+function neck(svg,o){
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W)return null;
+  const left=46,right=W-14,top=o.top||96,bot=H-62,sp=(bot-top)/3,nut=left+34,Ls=(right-nut)/(1-2**(-NF/12));
+  const fx=n=>nut+Ls*(1-2**(-n/12)),nx=n=>n>0?(fx(n-1)+fx(n))/2:nut-17,nw=n=>n>0?fx(n)-fx(n-1):34,yf=s=>bot-s*sp,r=Math.min(15,sp*.28);
+  let g=`<rect x="${nut}" y="${top-sp*.42}" width="${fx(NF)-nut}" height="${sp*3.84}" fill="var(--wood)" rx="3"/>`;
+  for(let f=0;f<=NF;f++)g+=`<line x1="${fx(f)}" x2="${fx(f)}" y1="${top-sp*.42}" y2="${bot+sp*.42}" stroke="${f?'var(--fret)':'var(--ink)'}" stroke-width="${f?2:6}"/>`;
+  [3,5,7,9,15,17].forEach(f=>g+=`<circle cx="${nx(f)}" cy="${(top+bot)/2}" r="6" fill="var(--wood2)"/>`);[yf(.5),yf(2.5)].forEach(y=>g+=`<circle cx="${nx(12)}" cy="${y}" r="6" fill="var(--wood2)"/>`);
+  for(let s=0;s<4;s++)g+=`<line x1="${nut}" x2="${fx(NF)}" y1="${yf(s)}" y2="${yf(s)}" stroke="var(--str)" stroke-width="${1.2+.7*(3-s)}"/><text x="${left-26}" y="${yf(s)}" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="700" font-size="22" fill="var(--ink)" text-anchor="middle" dominant-baseline="central">${SNM[s]}</text>`;
+  for(let f=0;f<=NF;f++)g+=`<text x="${nx(f)}" y="${H-8}" font-size="12" fill="var(--mute)" text-anchor="middle">${f}</text>`;
+  return{g,nx,nw,yf,sp,top,r,nut,W,H,xl:a=>a>0?nx(a)-.56*nw(a):nut-32,xr:b=>nx(b)+.56*nw(b+1)};
+}
+function dot(x,y,kind,t,r,fs,op=1,col){
+  const K={root:["var(--red)","#222","#fff",1.8],mroot:["var(--card)","var(--red)","var(--red)",3.4],note:["var(--card)","var(--red)","var(--red)",1.7],
+    blue:["var(--card)","var(--green)","var(--green)",1.6],t3:["var(--card)","var(--blue)","var(--blue)",2.6],t5:["var(--card)","var(--green)","var(--green)",2.6],c:["var(--card)",col,col,2.4]}[kind];
+  return `<g opacity="${op}"><circle cx="${x}" cy="${y}" r="${kind==="blue"?r*.85:r}" fill="${K[0]}" stroke="${K[1]}" stroke-width="${K[3]}" ${kind==="blue"?'stroke-dasharray="3 2.5"':''}/><text x="${x}" y="${y}" fill="${K[2]}" font-size="${String(t).length>1?fs-2:fs}" font-weight="700" text-anchor="middle" dominant-baseline="central">${esc(t)}</text></g>`;
+}
+function poly(fr,xl,xr,yf,h){const p=[];for(let s=0;s<4;s++)p.push([xr(fr[s][1]),yf(s)+h],[xr(fr[s][1]),yf(s)-h]);for(let s=3;s>=0;s--)p.push([xl(fr[s][0]),yf(s)-h],[xl(fr[s][0]),yf(s)+h]);return p.map(q=>q.map(v=>v.toFixed(1)).join(",")).join(" ")}
+const pill=(x,y,l)=>`<g><rect x="${x-(l==="T"?10:15)}" y="${y-10}" width="${l==="T"?20:30}" height="20" rx="4" fill="${l==="T"?'#eceff1':'#ffd54f'}" stroke="${l==="T"?'#90a4ae':'#c49000'}"/><text x="${x}" y="${y}" font-size="12" font-weight="700" fill="#1d1b18" text-anchor="middle" dominant-baseline="central">${l}</text></g>`;
+
+// ---------- pentatónica (datos) ----------
+const CF=[[[3,5],[3,5],[2,5],[2,5]],[[5,8],[5,7],[5,7],[5,7]],[[8,10],[7,10],[7,10],[7,9]],[[10,12],[10,12],[10,12],[9,12]],[[12,15],[12,15],[12,14],[12,14]]];
+const FCOL=["var(--f1)","var(--f2)","var(--f3)","var(--f4)","var(--f5)"],DEG=[0,2,4,7,9];
+function pforms(){const R=pcOf(CIRCLE[st.key]);return CF.map((f,k)=>{let fr=f.map(([a,b])=>[a+R,b+R]);const mn=Math.min(...fr.map(x=>x[0]));const sh=-12*Math.floor((mn-1)/12);fr=fr.map(([a,b])=>[a+sh,b+sh]);return{k:k+1,name:nm((R+DEG[k])%12),fr,col:FCOL[k]}})}
+const DEGMAJ={0:"1",2:"2",4:"3",7:"5",9:"6",3:"♭3"},DEGMIN={0:"♭3",2:"4",4:"5",7:"♭7",9:"1",3:"♭5"};
+
+// ---------- tabs ----------
+const LESS=[["diapason","El diapasón"],["circulo","Círculo de quintas"],["triadas","Tríadas"],["pentatonicas","Pentatónicas"],["terceras","Terceras"],["armonia","Armonía"],["practica","Práctica"]];
+document.getElementById("tabs").innerHTML=LESS.map(([id,t],i)=>`<a href="#${id}" data-tab="${id}"><span>${i+1}</span>${t}</a>`).join("");
+function route(){const h=(location.hash||"").slice(1);const id=LESS.some(l=>l[0]===h)?h:"diapason";
+  document.querySelectorAll("section.lesson").forEach(s=>s.classList.toggle("on",s.id===id));
+  document.querySelectorAll("nav.tabs a").forEach(a=>a.setAttribute("aria-current",a.dataset.tab===id?"page":"false"));
+  const a=document.querySelector(`nav.tabs a[data-tab="${id}"]`);a&&a.scrollIntoView({inline:"nearest",block:"nearest"});
+  renderAll();}
+addEventListener("hashchange",route);
+
+// ---------- 1 diapasón ----------
+const IVN=["1","♭2","2","♭3","3","4","♭5","5","♭6","6","♭7","7","8"];
+const IVL=["Unísono","2ª menor","2ª mayor","3ª menor","3ª mayor","4ª justa","Tritono","5ª justa","6ª menor","6ª mayor","7ª menor","7ª mayor","Octava"];
+const ivsvg=document.getElementById("ivsvg");
+function drawIv(){const N=neck(ivsvg,{top:74});if(!N)return;let g=N.g;const base=SOFF[st.ivs]+st.ivf;
+  for(let s=0;s<4;s++)for(let f=0;f<=NF;f++){const d=SOFF[s]+f-base;const x=N.nx(f),y=N.yf(s);
+    g+=`<rect class="hit" data-s="${s}" data-f="${f}" x="${x-N.r}" y="${y-N.r}" width="${2*N.r}" height="${2*N.r}" fill="transparent" style="cursor:pointer"/>`;
+    if(d>=0&&d<=12&&Math.abs(f-st.ivf)<=5){const col=[3,4].includes(d)?"var(--blue)":d===7?"var(--green)":[10,11].includes(d)?"#7b1fa2":"#757575";
+      g+=d===0?dot(x,y,"root","1",N.r,13):d===12?dot(x,y,"c","8",N.r,13,1,"var(--red)"):dot(x,y,"c",IVN[d],N.r,13,1,col)}}
+  ivsvg.setAttribute("viewBox",`0 0 ${N.W} ${N.H}`);ivsvg.innerHTML=g+`<text x="${N.nut}" y="20" font-size="14" fill="var(--mute)">Raíz: ${esc(nm((SPC[st.ivs]+st.ivf)%12))} (cuerda ${SNM[st.ivs]}, traste ${st.ivf})</text>`;
+  ivsvg.querySelectorAll(".hit").forEach(h=>h.addEventListener("click",()=>{st.ivs=+h.dataset.s;st.ivf=+h.dataset.f;drawIv()}));}
+new ResizeObserver(drawIv).observe(ivsvg);
+const OTH=["–4, cuerda siguiente","–3, cuerda siguiente","–2, cuerda siguiente","–1, cuerda siguiente","mismo traste, cuerda siguiente","+1, cuerda siguiente","+2, cuerda siguiente","+3, cuerda siguiente","+4, cuerda siguiente","mismo traste, dos cuerdas arriba","+1, dos cuerdas arriba","+2, dos cuerdas arriba"];
+document.getElementById("ivtbl").innerHTML="<tr><th>Intervalo</th><th>Semitonos</th><th>Misma cuerda</th><th>Otra posición</th></tr>"+IVL.slice(1).map((l,i)=>`<tr><td>${l}</td><td>${i+1}</td><td>+${i+1}</td><td>${OTH[i]}</td></tr>`).join("");
+document.getElementById("frtbl").innerHTML="<tr><th>Tónica</th><th>E</th><th>A</th><th>D</th></tr>"+CIRCLE.map(t=>`<tr><td><b>${t}</b></td>${[4,9,2].map(o=>`<td>${((pcOf(t)-o)%12+12)%12}</td>`).join("")}</tr>`).join("");
+
+// ---------- 2 círculo ----------
+const MINS=CIRCLE.map(relm).map(n=>n+"m"),DIMS=CIRCLE.map(t=>scale(t)[6]+"°");
+function arc(r0,r1,a0,a1){const p=(r,a)=>[r*Math.cos(a*Math.PI/180),-r*Math.sin(a*Math.PI/180)].map(v=>v.toFixed(2)).join(",");return `M${p(r1,a0)} A${r1},${r1} 0 0 0 ${p(r1,a1)} L${p(r0,a1)} A${r0},${r0} 0 0 1 ${p(r0,a0)} Z`}
+function drawWheel(){const w=document.getElementById("wheel");let g="";const win=new Set([st.key,(st.key+1)%12,(st.key+11)%12]);
+  for(let i=0;i<12;i++){const a=90-i*30,a0=a-15,a1=a+15,c=[Math.cos(a*Math.PI/180),-Math.sin(a*Math.PI/180)];
+    [[38,66,CIRCLE,"var(--ringM)","#f6c945",15],[66,90,MINS,"var(--ringm)","#90b4e8",11.5],[90,110,DIMS,"var(--ringd)","#bdbdbd",9.5]].forEach(([r0,r1,L,bg,hi,fs],k)=>{
+      const on=k<2?win.has(i):i===st.key;g+=`<path d="${arc(r0,r1,a0,a1)}" fill="${on?hi:bg}" stroke="var(--bg)" stroke-width="1.5" data-k="${i}"/>`;
+      g+=`<text x="${c[0]*(r0+r1)/2}" y="${c[1]*(r0+r1)/2}" font-size="${fs}" font-weight="700" fill="${on?'#1d1b18':'var(--ink)'}" text-anchor="middle" dominant-baseline="central">${esc(L[i])}</text>`});
+    g+=`<text x="${c[0]*121}" y="${c[1]*121}" font-size="9" fill="var(--mute)" text-anchor="middle" dominant-baseline="central">${sig(CIRCLE[i])}</text>`}
+  g+=`<circle r="37" fill="var(--card)" stroke="var(--line)"/><text y="-6" font-size="15" font-weight="700" text-anchor="middle" fill="var(--ink)">${esc(CIRCLE[st.key])}</text><text y="11" font-size="8.5" text-anchor="middle" fill="var(--mute)">ventana</text>`;
+  w.innerHTML=g;w.querySelectorAll("path").forEach(p=>p.addEventListener("click",()=>setKey(+p.dataset.k)));
+  const T=CIRCLE[st.key],d=diat(T),s7=diat(T,MAJ,true),fn=["T","S","T","S","D","T","D"],fc={T:"var(--gold)",S:"#2e7d32",D:"#ef6c00"},rn=["I","ii","iii","IV","V","vi","vii°"];
+  document.getElementById("cinfo").innerHTML=`<h3 style="margin-top:0">${esc(T)} mayor · armadura ${sig(T)}</h3>
+   <p><b>Escala:</b> ${scale(T).map(esc).join(" – ")}<br><b>Relativa menor:</b> ${esc(relm(T))}m (${scale(relm(T),MIN).map(esc).join(" – ")})</p>
+   <div class="chords">${d.map((c,i)=>`<div style="--c:${fc[fn[i]]}"><small>${rn[i]}</small><b>${esc(c)}</b><small>${esc(s7[i])}</small></div>`).join("")}</div>
+   <div class="legend"><span><i class="dot" style="background:var(--gold)"></i> Tónica (reposo)</span><span><i class="dot" style="background:#2e7d32"></i> Subdominante</span><span><i class="dot" style="background:#ef6c00"></i> Dominante</span></div>
+   <p class="note">Vecinos (${esc(CIRCLE[(st.key+11)%12])} y ${esc(CIRCLE[(st.key+1)%12])}) comparten 6 de 7 notas. El opuesto (${esc(CIRCLE[(st.key+6)%12])}) está a un tritono. Raíz de ${esc(T)}: cuerda E traste ${((pcOf(T)-4)%12+12)%12}, cuerda A traste ${((pcOf(T)-9)%12+12)%12}.</p>`;}
+
+// ---------- 3 tríadas ----------
+const TT={mayor:{t:"Mayor",suf:"",fm:[["T","T"],["3","3M"],["5","5J"]],semi:{T:0,3:4,5:7},nm:{3:"Tercera mayor",5:"Quinta justa"},where:"I, IV y V de la escala mayor",shapes:{"Dedo 2":[["T",0,0],["3",1,-1],["5",1,2]],"Dedo 1":[["T",0,0],["5",1,2],["3",0,4]],"Dedo 4":[["T",0,0],["3",1,-1],["5",2,-3]]}},
+ menor:{t:"Menor",suf:"m",fm:[["T","T"],["3","3m"],["5","5J"]],semi:{T:0,3:3,5:7},nm:{3:"Tercera menor",5:"Quinta justa"},where:"ii, iii y vi de la escala mayor",shapes:{"Dedo 2":[["T",0,0],["3",1,-2],["5",1,2]],"Dedo 1":[["T",0,0],["5",1,2],["3",0,3]],"Dedo 4":[["T",0,0],["3",1,-2],["5",2,-3]]}},
+ disminuida:{t:"Disminuida",suf:"°",fm:[["T","T"],["3","3m"],["5","5b"]],semi:{T:0,3:3,5:6},nm:{3:"Tercera menor",5:"Quinta disminuida"},where:"vii° de la escala mayor",shapes:{"Dedo 2":[["T",0,0],["3",1,-2],["5",1,1]],"Dedo 1":[["T",0,0],["5",1,1],["3",0,3]],"Dedo 4":[["T",0,0],["3",1,-2],["5",2,-4]]}}};
+const SH=[{id:"Dedo 2",f:2,c:"var(--d2)"},{id:"Dedo 1",f:1,c:"var(--d1)"},{id:"Dedo 4",f:4,c:"var(--d4)"}];
+const ROOTS=[["C",0],["D♭",1],["D",2],["E♭",3],["E",4],["F",5],["F♯",6],["G",7],["A♭",8],["A",9],["B♭",10],["B",11]];
+const ROLEK={T:"root",3:"t3",5:"t5"};
+function tnames(){const r=ROOTS[st.troot][0],T=TT[st.ttype];const o={T:r};o[3]=above(r,2,T.semi[3]);o[5]=above(r,4,T.semi[5]);return o}
+const fing=(sid,f)=>{const d=SH.find(x=>x.id===sid).f+f;return Math.min(Math.max(d,1),4)+(d<1||d>4?"*":"")};
+function tplaces(sid){const rel=TT[st.ttype].shapes[sid],R=ROOTS[st.troot][1],out=[];for(let b=0;b<2;b++)for(let rf=((R-SPC[b])%12+12)%12;rf<=NF;rf+=12){const n=rel.map(([ro,s,f])=>({ro,s:b+s,f:rf+f,fg:fing(sid,f)}));if(n.every(x=>x.f>=0&&x.f<=NF))out.push(n)}return out}
+function tfirst(sid){const p=tplaces(sid),ok=p.filter(n=>n.every(x=>x.f>=1)),L=ok.length?ok:p;return L.sort((a,b)=>Math.min(...a.map(x=>x.f))-Math.min(...b.map(x=>x.f)))[0]}
+const tsvg=document.getElementById("tsvg");
+function drawTri(){const N=neck(tsvg,{});if(!N)return;let g=N.g;const T=TT[st.ttype],nmz=tnames(),fing={};const boxes=[];
+  SH.forEach(S=>(st.tshape?(st.tshape===S.id?tplaces(S.id):[]):[tfirst(S.id)]).forEach(n=>boxes.push({S,n})));
+  boxes.sort((a,b)=>Math.min(...a.n.map(x=>x.f))-Math.min(...b.n.map(x=>x.f))).forEach((b,i)=>{const ff=b.n.map(x=>x.f),ss=b.n.map(x=>x.s),a0=Math.min(...ff),a1=Math.max(...ff);
+    const x0=N.xl(a0),x1=N.xr(a1),y0=N.yf(Math.max(...ss))-N.sp*.45,y1=N.yf(Math.min(...ss))+N.sp*.45;
+    g+=`<rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" rx="9" fill="${b.S.c}" fill-opacity=".13" stroke="${b.S.c}" stroke-width="2.6"/><text x="${(x0+x1)/2}" y="${N.top-N.sp*.42-10-(i%2)*22}" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="700" font-size="19" fill="${b.S.c}" text-anchor="middle">${b.S.id}</text>`;
+    b.n.forEach(x=>fing[x.s+"-"+x.f]=x.fg)});
+  const pcs={};Object.entries(T.semi).forEach(([ro,v])=>pcs[(ROOTS[st.troot][1]+v)%12]=ro);
+  for(let s=0;s<4;s++)for(let f=0;f<=NF;f++){const pc=(SPC[s]+f)%12;if(pc in pcs){const ro=pcs[pc],k=s+"-"+f,lab=st.tlab==="role"?ro:st.tlab==="finger"?(fing[k]||"·"):nmz[ro];g+=dot(N.nx(f),N.yf(s),ROLEK[ro],lab,N.r,13,(st.tshape&&!(k in fing))?.25:1)}}
+  tsvg.setAttribute("viewBox",`0 0 ${N.W} ${N.H}`);tsvg.innerHTML=g}
+new ResizeObserver(drawTri).observe(tsvg);
+function tmini(S){const n=tfirst(S.id),ff=n.map(x=>x.f),f0=Math.max(Math.min(...ff)-1,0),W=260,H=190,x0=30,cw=(W-x0-8)/7,yf=s=>136-s*34,xf=f=>x0+(f-f0+.5)*cw,nmz=tnames();
+  let o="";for(let s=0;s<4;s++)o+=`<line x1="${x0}" x2="${W-4}" y1="${yf(s)}" y2="${yf(s)}" stroke="var(--str)"/><text x="12" y="${yf(s)}" font-size="12" fill="var(--mute)" text-anchor="middle" dominant-baseline="central">${SNM[s]}</text>`;
+  for(let i=0;i<=7;i++)o+=`<line x1="${x0+i*cw}" x2="${x0+i*cw}" y1="${yf(3)-16}" y2="${yf(0)+16}" stroke="var(--line)" stroke-width="1.5"/>`;
+  for(let f=f0;f<f0+7;f++)o+=`<text x="${xf(f)}" y="${H-12}" font-size="11" fill="var(--mute)" text-anchor="middle">${f}</text>`;
+  const ss=n.map(x=>x.s),a0=Math.min(...ff),a1=Math.max(...ff);o+=`<rect x="${xf(a0)-cw*.5}" y="${yf(Math.max(...ss))-17}" width="${(a1-a0+1)*cw}" height="${yf(Math.min(...ss))-yf(Math.max(...ss))+34}" rx="8" fill="${S.c}" fill-opacity=".12" stroke="${S.c}" stroke-width="2"/>`;
+  n.forEach(x=>{o+=dot(xf(x.f),yf(x.s),ROLEK[x.ro],st.tlab==="role"?x.ro:nmz[x.ro],13,12);o+=`<rect x="${xf(x.f)+10}" y="${yf(x.s)-28}" width="${x.fg.length>1?20:14}" height="16" rx="3" fill="var(--card)" stroke="var(--mute)" stroke-width=".8"/><text x="${xf(x.f)+10+(x.fg.length>1?10:7)}" y="${yf(x.s)-20}" font-size="11" font-weight="700" fill="var(--ink)" text-anchor="middle" dominant-baseline="central">${x.fg}</text>`});
+  return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${o}</svg>`}
+function renderTri(){const T=TT[st.ttype],n=tnames(),ch=ROOTS[st.troot][0]+T.suf;
+  document.getElementById("ttypes").innerHTML=Object.entries(TT).map(([k,t])=>`<button type="button" data-tt="${k}" aria-pressed="${k===st.ttype}">${t.t} <small style="font:500 12px Inter;opacity:.7">${t.fm.map(x=>x[1]).join(" + ")}</small></button>`).join("");
+  document.getElementById("troots").innerHTML=ROOTS.map((r,i)=>`<button type="button" data-tr="${i}" aria-pressed="${i===st.troot}">${r[0]}</button>`).join("");
+  document.getElementById("tchips").innerHTML=`<button type="button" data-ts="" aria-pressed="${!st.tshape}">Una de cada</button>`+SH.map(S=>`<button type="button" data-ts="${S.id}" style="--c:${S.c}" aria-pressed="${st.tshape===S.id}">${S.id} · todas</button>`).join("");
+  document.getElementById("tforms").innerHTML=SH.map(S=>`<div class="card click${st.tshape===S.id?' on':''}" style="--c:${S.c}" data-ts="${S.id}" tabindex="0" role="button"><h4>${S.id}</h4><p>Tónica con el dedo ${S.f}</p>${tmini(S)}</div>`).join("");
+  document.getElementById("tform").innerHTML=`<div class="box"><b>${esc(ch)}</b> = ${esc(n.T)} – ${esc(n[3])} – ${esc(n[5])} · fórmula ${T.fm.map(x=>x[1]).join(" + ")} (${T.semi[3]} y ${T.semi[5]} semitonos) · aparece en ${T.where}.</div>`;
+  drawTri()}
+
+// ---------- 4 pentatónicas ----------
+const psvg=document.getElementById("psvg");
+function keyButtons(){document.querySelectorAll(".pkeys").forEach(k=>k.innerHTML=CIRCLE.map((t,i)=>`<button type="button" data-k="${i}" aria-pressed="${i===st.key}">${esc(t)}<small>${esc(relm(t))}m</small></button>`).join(""))}
+function drawPenta(){const N=neck(psvg,{});if(!N)return;let g=N.g;const F=pforms(),R=pcOf(CIRCLE[st.key]),cps=[];
+  F.forEach(f=>[-12,0,12].forEach(off=>{const fr=f.fr.map(([a,b])=>[a+off,b+off]);const mn=Math.min(...fr.map(x=>x[0])),mx=Math.max(...fr.map(x=>x[1]));if(mn>=0&&mx<=NF)cps.push({f,fr,mn,mx,rep:!!off})}));
+  cps.sort((a,b)=>a.mn-b.mn).forEach((c,i)=>{const sel=!st.pform||st.pform===c.f.k;g+=`<polygon points="${poly(c.fr,N.xl,N.xr,N.yf,N.sp/2-3-(i%2)*3)}" fill="${c.f.col}" fill-opacity="${sel?(c.rep?.07:.15):.03}" stroke="${c.f.col}" stroke-width="${sel?2.6:1.2}" stroke-opacity="${sel?1:.35}" ${c.rep?'stroke-dasharray="7 5"':''}/>`;
+    g+=`<text x="${(N.nx(c.mn)+N.nx(c.mx))/2}" y="${N.top-N.sp*.42-10-(i%2)*22}" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="700" font-size="${c.rep?16:19}" fill="${c.f.col}" opacity="${sel?1:.35}" text-anchor="middle">Forma ${c.f.k} · ${esc(c.f.name)}${c.rep?' (8va)':''}</text>`});
+  const act=st.pform?cps.filter(c=>c.f.k===st.pform):null;
+  for(let s=0;s<4;s++)for(let f=0;f<=NF;f++){const pc=(SPC[s]+f)%12,d=((pc-R)%12+12)%12,dim=act&&!act.some(c=>f>=c.fr[s][0]&&f<=c.fr[s][1]);
+    const lab=st.pdeg?DEGMAJ[d]:nm(pc);if(DEG.includes(d))g+=dot(N.nx(f),N.yf(s),d===0?"root":d===9?"mroot":"note",lab,N.r,13,dim?.22:1);else if(d===3&&st.pblue)g+=dot(N.nx(f),N.yf(s),"blue",lab,N.r,13,dim?.22:1)}
+  psvg.setAttribute("viewBox",`0 0 ${N.W} ${N.H}`);psvg.innerHTML=g}
+new ResizeObserver(drawPenta).observe(psvg);
+function pmini(f,withIv){const a0=Math.min(...f.fr.map(x=>x[0])),f0=Math.max(a0-1,1),W=260,H=180,x0=30,cw=(W-x0-8)/6,yf=s=>130-s*32,xf=x=>x0+(x-f0+.5)*cw,R=pcOf(CIRCLE[st.key]);
+  let o="";for(let s=0;s<4;s++)o+=`<line x1="${x0}" x2="${W-4}" y1="${yf(s)}" y2="${yf(s)}" stroke="var(--str)"/><text x="12" y="${yf(s)}" font-size="12" fill="var(--mute)" text-anchor="middle" dominant-baseline="central">${SNM[s]}</text>`;
+  for(let i=0;i<=6;i++)o+=`<line x1="${x0+i*cw}" x2="${x0+i*cw}" y1="${yf(3)-15}" y2="${yf(0)+15}" stroke="var(--line)" stroke-width="1.5"/>`;
+  for(let x=f0;x<f0+6;x++)o+=`<text x="${xf(x)}" y="${H-10}" font-size="11" fill="var(--mute)" text-anchor="middle">${x}</text>`;
+  if(!withIv)o+=`<polygon points="${poly(f.fr,a=>xf(a)-cw*.5,b=>xf(b)+cw*.5,yf,14)}" fill="${f.col}" fill-opacity=".12" stroke="${f.col}" stroke-width="2"/>`;
+  for(let s=0;s<4;s++){const[a,b]=f.fr[s];if(withIv){const l=b-a===2?"T":"3m";o+=`<line x1="${xf(a)}" x2="${xf(b)}" y1="${yf(s)}" y2="${yf(s)}" stroke="#90a4ae" stroke-width="2"/>`;o+=pill((xf(a)+xf(b))/2,yf(s),l)}
+    for(let x=f0;x<f0+6;x++){const pc=(SPC[s]+x)%12,d=((pc-R)%12+12)%12,inn=x>=a&&x<=b;
+      const lab=withIv?(st.tview==="maj"?DEGMAJ[d]:st.tview==="min"?DEGMIN[d]:nm(pc)):(st.pdeg?DEGMAJ[d]:nm(pc));
+      if(DEG.includes(d)&&(inn||!withIv))o+=dot(xf(x),yf(s),d===0?"root":d===9?"mroot":"note",lab,12,11,inn?1:.25);else if(d===3&&st.pblue&&!withIv)o+=dot(xf(x),yf(s),"blue",lab,12,11,.9)}}
+  return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${o}</svg>`}
+function renderPenta(){keyButtons();const F=pforms(),T=CIRCLE[st.key];
+  document.getElementById("pchips").innerHTML=`<button type="button" data-pf="0" aria-pressed="${!st.pform}">Todas</button>`+F.map(f=>`<button type="button" data-pf="${f.k}" style="--c:${f.col}" aria-pressed="${st.pform===f.k}">${f.k} · ${esc(f.name)}</button>`).join("");
+  document.getElementById("pforms").innerHTML=F.map(f=>`<div class="card click${st.pform===f.k?' on':''}" style="--c:${f.col}" data-pf="${f.k}" tabindex="0" role="button"><h4>Forma ${f.k} · ${esc(f.name)}</h4><p>${f.k===1?"Pentatónica mayor · raíz "+esc(T):f.k===5?"Pentatónica menor · raíz "+esc(relm(T)):"Trastes "+Math.min(...f.fr.map(x=>x[0]))+"–"+Math.max(...f.fr.map(x=>x[1]))}</p>${pmini(f,false)}</div>`).join("");
+  drawPenta()}
+
+// ---------- 5 terceras ----------
+function renderTer(){keyButtons();const F=pforms(),R=pcOf(CIRCLE[st.key]),T=CIRCLE[st.key],m=relm(T);
+  document.getElementById("tview").innerHTML=[["note","Notas"],["maj",`Grados en ${T} mayor`],["min",`Grados en ${m} menor`]].map(([k,l])=>`<button type="button" data-tv="${k}" aria-pressed="${st.tview===k}">${esc(l)}</button>`).join("");
+  const ch=[0,2,4,7,9,12],iv=["T","T","3m","T","3m"];
+  document.getElementById("chain").innerHTML=ch.map((d,i)=>{const pc=(R+d)%12,dd=d%12;const lab=st.tview==="maj"?DEGMAJ[dd]:st.tview==="min"?DEGMIN[dd]:"";
+    return `<div><div class="nt${dd===0?' root':dd===9?' mroot':''}">${esc(nm(pc))}</div><span class="deg">${esc(st.tview==="note"?DEGMAJ[dd]+" · "+DEGMIN[dd]:lab)}</span></div>`+(i<5?`<div class="lk"><span class="pill ${iv[i]==="T"?"t":"m"}">${iv[i]}</span>${iv[i]==="T"?2:3} trastes</div>`:"")}).join("");
+  document.getElementById("terforms").innerHTML=F.map(f=>{const pat=[0,1,2,3].map(s=>f.fr[s][1]-f.fr[s][0]===2?"T":"3m");
+    return `<div class="card" style="--c:${f.col}"><h4>Forma ${f.k} · ${esc(f.name)}</h4><p>E→G: ${pat.join(" · ")}</p>${pmini(f,true)}</div>`}).join("");
+  document.getElementById("strsel").innerHTML=SNM.map((n,s)=>`<button type="button" data-st="${s}" aria-pressed="${st.tstr===s}">Cuerda ${n}</button>`).join("");
+  const s=st.tstr;document.getElementById("strchain").innerHTML=`<div class="chain">`+F.map((f,i)=>{const[a,b]=f.fr[s],l=b-a===2?"T":"3m";return `<div class="card" style="--c:${f.col};padding:8px 12px;border-top-width:4px"><b style="font:700 18px Barlow Condensed;color:${f.col}">F${f.k}</b> ${esc(nm((SPC[s]+a)%12))} <span class="pill ${l==="T"?"t":"m"}">${l}</span> ${esc(nm((SPC[s]+b)%12))}</div>`}).join("")+`</div>`;
+  document.getElementById("tertbl").innerHTML=`<tr><th>Forma</th>${SNM.map(n=>`<th>Cuerda ${n}</th>`).join("")}</tr>`+F.map(f=>{const a0=Math.min(...f.fr.map(x=>x[0]));return `<tr><td class="n" style="color:${f.col}"><b>${f.k} · ${esc(f.name)}</b></td>`+[0,1,2,3].map(s=>{const[a,b]=f.fr[s],l=b-a===2?"T":"3m";return `<td class="n">${esc(nm((SPC[s]+a)%12))}–${esc(nm((SPC[s]+b)%12))} <span class="pill ${l==="T"?"t":"m"}">${l}</span><br><small style="color:var(--mute)">trastes ${a}–${b} · dedos ${a-a0+1}–${b-a0+1}</small></td>`}).join("")+`</tr>`}).join("");
+  const board={C:["T","IIIm","IIIm"],D:["T","T","T"],E:["IIIm","IIIm","T"],G:["T","T","IIIm"],A:["IIIM","T","T"]},NM5=["C","D","E","G","A"];
+  document.getElementById("photo").innerHTML="<tr><th>Forma (en C)</th><th>Pizarra (A · D · G)</th><th>Comprobado</th><th></th></tr>"+CF.map((f,k)=>{const c=[1,2,3].map(s=>f[s][1]-f[s][0]===2?"T":"IIIm"),b=board[NM5[k]];return `<tr><td><b>${NM5[k]}</b></td><td>${b.map((x,i)=>x===c[i]?x:`<b style="color:var(--red)">${x}</b>`).join(" · ")}</td><td>${c.join(" · ")}</td><td>${b.join()===c.join()?"✔":"✖ A–C es IIIm"}</td></tr>`}).join("")}
+
+// ---------- 6 armonía ----------
+function renderArm(){keyButtons();const T=CIRCLE[st.key],d=diat(T),s7=diat(T,MAJ,true),sc=scale(T),b7=flat7(T),m=relm(T);
+  const sd=[1,2,3,4,5].map(i=>above(sc[i],4,7)+"7"),tg=["ii","iii","IV","V","vi"];
+  const vm=above(m,4,7),[li,pc]=parse(scale(m,MIN)[6]);const lead=spell(li,(pc+1)%12);
+  document.getElementById("arm").innerHTML=`<div class="two"><div><h3>Progresiones en ${esc(T)}</h3><table>
+   <tr><td>I–IV–V</td><td>${[d[0],d[3],d[4]].join(" – ")}</td></tr><tr><td>I–V–vi–IV</td><td>${[d[0],d[4],d[5],d[3]].join(" – ")}</td></tr>
+   <tr><td>I–vi–ii–V</td><td>${[d[0],d[5],d[1],d[4]].join(" – ")}</td></tr><tr><td>ii7–V7–Imaj7</td><td>${[s7[1],s7[4],s7[0]].join(" – ")}</td></tr>
+   <tr><td>I–♭VII–IV–I</td><td>${[d[0],b7,d[3],d[0]].join(" – ")}</td></tr></table>
+   <h3>Blues de 12 compases</h3><table><tr>${[0,0,0,0].map(i=>`<td>${d[i]}</td>`).join("")}</tr><tr>${[3,3,0,0].map(i=>`<td>${d[i]}</td>`).join("")}</tr><tr>${[4,3,0,4].map(i=>`<td>${d[i]}</td>`).join("")}</tr></table>
+   <p class="note">El último V es el turnaround; en el cierre final se toca I.</p></div>
+   <div><h3>Dominantes secundarias</h3><table>${sd.map((c,i)=>`<tr><td>V7/${tg[i]}</td><td><b>${esc(c)}</b> → ${esc(d[i+1])}</td></tr>`).join("")}</table>
+   <h3>En menor (${esc(m)}m)</h3><p>${diat(m,MIN).map(esc).join(" – ")}<br><span class="note">En rock y blues el v se toca mayor: ${esc(vm)} / ${esc(vm)}7 (sensible ${esc(lead)}).</span></p>
+   <h3>Otras herramientas</h3><ul><li><b>Sustitución tritonal:</b> ${esc(d[4])}7 → ${esc(above(sc[4],4,6))}7 → ${esc(T)} (bajo cromático).</li><li><b>Prestados de la menor paralela:</b> ♭VII = ${esc(b7)}, ♭VI = ${esc(spell(parse(sc[5])[0],(pcOf(sc[5])+11)%12))}, ♭III = ${esc(spell(parse(sc[2])[0],(pcOf(sc[2])+11)%12))}.</li>
+   <li><b>Modos:</b> ${sc.map((n,i)=>esc(n)+" "+["jónico","dórico","frigio","lidio","mixolidio","eólico","locrio"][i]).join(" · ")}.</li></ul></div></div>`}
+
+// ---------- 7 práctica ----------
+let score=[0,0],cur=null;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function opts(ans,pool){const s=new Set([ans]);shuffle([...pool]).forEach(p=>{if(s.size<4)s.add(p)});return shuffle([...s])}
+const GEN={
+ terceras:()=>{const k=Math.floor(Math.random()*5),s=Math.floor(Math.random()*4),f=CF[k][s],a=f[1]-f[0]===2?"T":"3m",NM5=["C","D","E","G","A"];return{q:`Forma ${k+1} (${NM5[k]}), cuerda ${SNM[s]}: ¿qué distancia hay entre sus dos notas?`,a,o:["T","3m"],why:`${SHARP_(SPC[s]+f[0])} → ${SHARP_(SPC[s]+f[1])} = ${f[1]-f[0]} trastes.`}},
+ circulo:()=>{const t=pick(CIRCLE),ty=pick(["rel","v","iv","sig"]);if(ty==="rel"){const a=relm(t)+"m";return{q:`¿Cuál es la relativa menor de ${t}?`,a,o:opts(a,MINS),why:"Es el 6º grado de la escala mayor."}}
+   if(ty==="sig"){const a=sig(t);return{q:`¿Qué armadura tiene ${t} mayor?`,a,o:opts(a,CIRCLE.map(sig)),why:"Cada paso horario suma un ♯; antihorario, un ♭."}}
+   const i=ty==="v"?4:3,a=diat(t)[i];return{q:`¿Cuál es el ${ty==="v"?"V":"IV"} de ${t}?`,a,o:opts(a,CIRCLE),why:ty==="v"?"Un paso a la derecha en la rueda.":"Un paso a la izquierda en la rueda."}},
+ triadas:()=>{const r=pick(ROOTS)[0],k=pick(Object.keys(TT)),T=TT[k],a=[r,above(r,2,T.semi[3]),above(r,4,T.semi[5])].join(" – ");
+   const fake=[[r,above(r,2,4),above(r,4,7)],[r,above(r,2,3),above(r,4,7)],[r,above(r,2,3),above(r,4,6)],[r,above(r,2,4),above(r,4,8)]].map(x=>x.join(" – "));
+   return{q:`¿Qué notas tiene ${r}${T.suf} (tríada ${T.t.toLowerCase()})?`,a,o:opts(a,fake),why:`Fórmula ${T.fm.map(x=>x[1]).join(" + ")}.`}},
+ diapason:()=>{const i=1+Math.floor(Math.random()*12),a=String(i);return{q:`¿Cuántos semitonos (trastes) tiene una ${IVL[i].toLowerCase()}?`,a,o:opts(a,["1","2","3","4","5","6","7","8","9","10","11","12"]),why:`${IVL[i]} = ${i} semitonos. En la misma cuerda: +${i} trastes.`}}};
+function SHARP_(p){return["C","C♯","D","D♯","E","F","F♯","G","G♯","A","A♯","B"][((p%12)+12)%12]}
+function newQ(){const ty=st.qt==="mix"?pick(Object.keys(GEN)):st.qt;cur=GEN[ty]();cur.done=false;
+  document.getElementById("qq").textContent=cur.q;document.getElementById("qfb").textContent="";
+  document.getElementById("qopts").innerHTML=cur.o.map(o=>`<button type="button" data-o="${esc(o)}">${esc(o)}</button>`).join("")}
+document.getElementById("qopts").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||cur.done)return;cur.done=true;const ok=b.dataset.o===cur.a;score[1]++;if(ok)score[0]++;
+  document.querySelectorAll("#qopts button").forEach(x=>{if(x.dataset.o===cur.a)x.classList.add("ok");else if(x===b)x.classList.add("no")});
+  document.getElementById("qfb").textContent=(ok?"Correcto. ":"La respuesta es "+cur.a+". ")+cur.why;document.getElementById("qscore").textContent=`${score[0]} / ${score[1]}`});
+document.getElementById("qnext").addEventListener("click",newQ);
+const QT=[["mix","Todo"],["diapason","Intervalos"],["circulo","Círculo"],["triadas","Tríadas"],["terceras","Terceras"]];
+function renderQt(){document.getElementById("qtype").innerHTML=QT.map(([k,l])=>`<button type="button" data-qt="${k}" aria-pressed="${st.qt===k}">${l}</button>`).join("")}
+const ROUT=[["Raíces en círculo","3 min · Las 12 tónicas en sentido antihorario a 60–80 bpm, en las cuerdas E y A; luego horario."],["Tríadas","4 min · Las 7 tríadas de la ventana de una tonalidad con Dedo 2, luego Dedo 1 y Dedo 4."],["Pentatónica y terceras","4 min · Recorre las 5 formas diciendo la distancia de cada cuerda (T o 3m); encadena 1 → 5."],["Blues en 12 tonos","5 min · Raíz–quinta o boogie, avanzando un paso en la rueda por vuelta."],["Lectura","4 min · Tonalidad al azar: lee la armadura en clave de fa y toca la escala."]];
+let done={};try{done=JSON.parse(localStorage.getItem("bajo.rutina")||"{}")}catch(e){}
+function renderRout(){document.getElementById("rout").innerHTML=ROUT.map(([t,d],i)=>`<label><input type="checkbox" data-r="${i}" ${done[i]?"checked":""}><span><b>${t}</b><br><span class="note">${d}</span></span></label>`).join("")}
+document.getElementById("rout").addEventListener("change",e=>{done[e.target.dataset.r]=e.target.checked;try{localStorage.setItem("bajo.rutina",JSON.stringify(done))}catch(_){}});
+document.getElementById("rreset").addEventListener("click",()=>{done={};try{localStorage.removeItem("bajo.rutina")}catch(_){}renderRout()});
+
+// ---------- eventos ----------
+function setKey(i){st.key=i;st.pform=0;try{localStorage.setItem("bajo.key",i)}catch(e){}renderAll()}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-k],[data-pf],[data-tt],[data-tr],[data-ts],[data-tv],[data-st],[data-qt]");if(!t)return;const D=t.dataset;
+  if("k" in D&&t.closest(".pkeys"))setKey(+D.k);
+  else if("pf" in D){const v=+D.pf;st.pform=st.pform===v?0:v;renderPenta()}
+  else if("tt" in D){st.ttype=D.tt;st.tshape="";renderTri()}else if("tr" in D){st.troot=+D.tr;renderTri()}
+  else if("ts" in D){st.tshape=st.tshape===D.ts?"":D.ts;renderTri()}
+  else if("tv" in D){st.tview=D.tv;renderTer()}else if("st" in D){st.tstr=+D.st;renderTer()}
+  else if("qt" in D){st.qt=D.qt;renderQt();newQ()}});
+document.addEventListener("keydown",e=>{const c=e.target.closest&&e.target.closest(".card.click");if(c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();c.click()}});
+document.getElementById("tlab").addEventListener("change",e=>{st.tlab=e.target.value;renderTri()});
+document.getElementById("pblue").addEventListener("change",e=>{st.pblue=e.target.checked;renderPenta()});
+document.getElementById("pdeg").addEventListener("change",e=>{st.pdeg=e.target.checked;renderPenta()});
+function renderAll(){const id=(document.querySelector("section.lesson.on")||{}).id;
+  if(id==="diapason")drawIv();if(id==="circulo")drawWheel();if(id==="triadas")renderTri();if(id==="pentatonicas")renderPenta();if(id==="terceras")renderTer();if(id==="armonia")renderArm();}
+renderQt();newQ();renderRout();route();
+}
+</script>
+</body>
+</html>
