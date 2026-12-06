@@ -87,6 +87,17 @@ td.n{white-space:nowrap}
 .dot{width:22px;height:22px;border-radius:50%;display:inline-block}
 .note{font-size:14px;color:var(--mute);max-width:75ch}
 ul{padding-left:20px}li{margin:3px 0}
+.lhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 28px;flex-wrap:wrap}
+.lhead .l{flex:1 1 420px}
+.piano{flex:0 1 340px;width:340px;max-width:100%}
+.piano svg{width:100%;height:auto;display:block}
+.piano .pt{font:700 17px "Barlow Condensed",sans-serif;display:flex;justify-content:space-between;gap:8px;margin-bottom:4px}
+.piano .pt small{font:500 12px Inter;color:var(--mute)}
+.piano svg g.k{cursor:pointer}
+.flower{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:28px;align-items:center;margin:18px 0 22px}
+.flower svg{width:100%;height:auto}.flower svg g.nd{cursor:pointer}
+.fnav{display:flex;gap:8px;margin-top:12px}
+@media(max-width:700px){.flower{grid-template-columns:minmax(0,1fr)}.piano{flex-basis:100%;width:100%}}
 @media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}.chords{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:600px){.quiz .opts{grid-template-columns:minmax(0,1fr)}table{font-size:13px}}
 </style>
@@ -140,6 +151,7 @@ ul{padding-left:20px}li{margin:3px 0}
   <div class="keys pkeys"></div>
   <div class="bar"><div class="chips" id="pchips"></div><label class="tog"><input type="checkbox" id="pblue" checked> Nota blue</label><label class="tog"><input type="checkbox" id="pdeg"> Grados</label></div>
   <div class="scroll"><div class="neck"><svg id="psvg" role="img" aria-label="Pentatónica en el mástil"></svg></div></div>
+  <div class="flower"><svg id="pflower" viewBox="-160 -160 320 320" role="img" aria-label="Ciclo de formas de la pentatónica"></svg><div id="pfinfo"></div></div>
   <div class="grid" id="pforms"></div>
 </section>
 
@@ -156,9 +168,10 @@ ul{padding-left:20px}li{margin:3px 0}
   <div id="strchain"></div>
   <h3>Tabla de las 5 formas</h3>
   <div class="scroll"><table id="tertbl"></table></div>
-  <h3>Pizarra comprobada</h3>
+  <h3>La pizarra en limpio</h3>
+  <p class="note">Distancia a la digitación siguiente en cada cuerda, como en la pizarra (cuerdas A, D y G, forma en C).</p>
   <div class="scroll"><table id="photo"></table></div>
-  <div class="warn"><b>Corrección.</b> En la columna A la pizarra dice IIIM para la cuerda A, pero A → C son 3 semitonos (3 trastes): es <b>IIIm</b>.</div>
+
   <div class="box"><b>¿Dónde está la tercera mayor?</b> Al juntar dos T seguidas (C → D → E = 4 semitonos). Por eso dentro de cada forma aparece la tríada mayor de la tónica (C–E–G) y la menor de la relativa (A–C–E).</div>
 </section>
 
@@ -254,7 +267,7 @@ function drawIv(){const N=neck(ivsvg,{top:74});if(!N)return;let g=N.g;const base
     if(d>=0&&d<=12&&Math.abs(f-st.ivf)<=5){const col=[3,4].includes(d)?"var(--blue)":d===7?"var(--green)":[10,11].includes(d)?"#7b1fa2":"#757575";
       g+=d===0?dot(x,y,"root","1",N.r,13):d===12?dot(x,y,"c","8",N.r,13,1,"var(--red)"):dot(x,y,"c",IVN[d],N.r,13,1,col)}}
   ivsvg.setAttribute("viewBox",`0 0 ${N.W} ${N.H}`);ivsvg.innerHTML=g+`<text x="${N.nut}" y="20" font-size="14" fill="var(--mute)">Raíz: ${esc(nm((SPC[st.ivs]+st.ivf)%12))} (cuerda ${SNM[st.ivs]}, traste ${st.ivf})</text>`;
-  ivsvg.querySelectorAll(".hit").forEach(h=>h.addEventListener("click",()=>{st.ivs=+h.dataset.s;st.ivf=+h.dataset.f;drawIv()}));}
+  ivsvg.querySelectorAll(".hit").forEach(h=>h.addEventListener("click",()=>{st.ivs=+h.dataset.s;st.ivf=+h.dataset.f;drawIv();renderPiano()}));}
 new ResizeObserver(drawIv).observe(ivsvg);
 const OTH=["–4, cuerda siguiente","–3, cuerda siguiente","–2, cuerda siguiente","–1, cuerda siguiente","mismo traste, cuerda siguiente","+1, cuerda siguiente","+2, cuerda siguiente","+3, cuerda siguiente","+4, cuerda siguiente","mismo traste, dos cuerdas arriba","+1, dos cuerdas arriba","+2, dos cuerdas arriba"];
 document.getElementById("ivtbl").innerHTML="<tr><th>Intervalo</th><th>Semitonos</th><th>Misma cuerda</th><th>Otra posición</th></tr>"+IVL.slice(1).map((l,i)=>`<tr><td>${l}</td><td>${i+1}</td><td>+${i+1}</td><td>${OTH[i]}</td></tr>`).join("");
@@ -313,7 +326,7 @@ function renderTri(){const T=TT[st.ttype],n=tnames(),ch=ROOTS[st.troot][0]+T.suf
   document.getElementById("tchips").innerHTML=`<button type="button" data-ts="" aria-pressed="${!st.tshape}">Una de cada</button>`+SH.map(S=>`<button type="button" data-ts="${S.id}" style="--c:${S.c}" aria-pressed="${st.tshape===S.id}">${S.id} · todas</button>`).join("");
   document.getElementById("tforms").innerHTML=SH.map(S=>`<div class="card click${st.tshape===S.id?' on':''}" style="--c:${S.c}" data-ts="${S.id}" tabindex="0" role="button"><h4>${S.id}</h4><p>Tónica con el dedo ${S.f}</p>${tmini(S)}</div>`).join("");
   document.getElementById("tform").innerHTML=`<div class="box"><b>${esc(ch)}</b> = ${esc(n.T)} – ${esc(n[3])} – ${esc(n[5])} · fórmula ${T.fm.map(x=>x[1]).join(" + ")} (${T.semi[3]} y ${T.semi[5]} semitonos) · aparece en ${T.where}.</div>`;
-  drawTri()}
+  drawTri();renderPiano()}
 
 // ---------- 4 pentatónicas ----------
 const psvg=document.getElementById("psvg");
@@ -340,7 +353,7 @@ function pmini(f,withIv){const a0=Math.min(...f.fr.map(x=>x[0])),f0=Math.max(a0-
 function renderPenta(){keyButtons();const F=pforms(),T=CIRCLE[st.key];
   document.getElementById("pchips").innerHTML=`<button type="button" data-pf="0" aria-pressed="${!st.pform}">Todas</button>`+F.map(f=>`<button type="button" data-pf="${f.k}" style="--c:${f.col}" aria-pressed="${st.pform===f.k}">${f.k} · ${esc(f.name)}</button>`).join("");
   document.getElementById("pforms").innerHTML=F.map(f=>`<div class="card click${st.pform===f.k?' on':''}" style="--c:${f.col}" data-pf="${f.k}" tabindex="0" role="button"><h4>Forma ${f.k} · ${esc(f.name)}</h4><p>${f.k===1?"Pentatónica mayor · raíz "+esc(T):f.k===5?"Pentatónica menor · raíz "+esc(relm(T)):"Trastes "+Math.min(...f.fr.map(x=>x[0]))+"–"+Math.max(...f.fr.map(x=>x[1]))}</p>${pmini(f,false)}</div>`).join("");
-  drawPenta()}
+  drawPenta();renderFlower();renderPiano()}
 
 // ---------- 5 terceras ----------
 function renderTer(){keyButtons();const F=pforms(),R=pcOf(CIRCLE[st.key]),T=CIRCLE[st.key],m=relm(T);
@@ -353,8 +366,7 @@ function renderTer(){keyButtons();const F=pforms(),R=pcOf(CIRCLE[st.key]),T=CIRC
   document.getElementById("strsel").innerHTML=SNM.map((n,s)=>`<button type="button" data-st="${s}" aria-pressed="${st.tstr===s}">Cuerda ${n}</button>`).join("");
   const s=st.tstr;document.getElementById("strchain").innerHTML=`<div class="chain">`+F.map((f,i)=>{const[a,b]=f.fr[s],l=b-a===2?"T":"3m";return `<div class="card" style="--c:${f.col};padding:8px 12px;border-top-width:4px"><b style="font:700 18px Barlow Condensed;color:${f.col}">F${f.k}</b> ${esc(nm((SPC[s]+a)%12))} <span class="pill ${l==="T"?"t":"m"}">${l}</span> ${esc(nm((SPC[s]+b)%12))}</div>`}).join("")+`</div>`;
   document.getElementById("tertbl").innerHTML=`<tr><th>Forma</th>${SNM.map(n=>`<th>Cuerda ${n}</th>`).join("")}</tr>`+F.map(f=>{const a0=Math.min(...f.fr.map(x=>x[0]));return `<tr><td class="n" style="color:${f.col}"><b>${f.k} · ${esc(f.name)}</b></td>`+[0,1,2,3].map(s=>{const[a,b]=f.fr[s],l=b-a===2?"T":"3m";return `<td class="n">${esc(nm((SPC[s]+a)%12))}–${esc(nm((SPC[s]+b)%12))} <span class="pill ${l==="T"?"t":"m"}">${l}</span><br><small style="color:var(--mute)">trastes ${a}–${b} · dedos ${a-a0+1}–${b-a0+1}</small></td>`}).join("")+`</tr>`}).join("");
-  const board={C:["T","IIIm","IIIm"],D:["T","T","T"],E:["IIIm","IIIm","T"],G:["T","T","IIIm"],A:["IIIM","T","T"]},NM5=["C","D","E","G","A"];
-  document.getElementById("photo").innerHTML="<tr><th>Forma (en C)</th><th>Pizarra (A · D · G)</th><th>Comprobado</th><th></th></tr>"+CF.map((f,k)=>{const c=[1,2,3].map(s=>f[s][1]-f[s][0]===2?"T":"IIIm"),b=board[NM5[k]];return `<tr><td><b>${NM5[k]}</b></td><td>${b.map((x,i)=>x===c[i]?x:`<b style="color:var(--red)">${x}</b>`).join(" · ")}</td><td>${c.join(" · ")}</td><td>${b.join()===c.join()?"✔":"✖ A–C es IIIm"}</td></tr>`}).join("")}
+  document.getElementById("photo").innerHTML="<tr><th>Forma</th><th>Cuerda A</th><th>Cuerda D</th><th>Cuerda G</th></tr>"+CF.map((f,k)=>`<tr><td><b style="color:${FCOL[k]}">${["C","D","E","G","A"][k]}</b></td>`+[1,2,3].map(s=>f[s][1]-f[s][0]===2?'<td><span class="pill t">T</span></td>':'<td><span class="pill m">IIIm</span></td>').join("")+"</tr>").join("");renderPiano()}
 
 // ---------- 6 armonía ----------
 function renderArm(){keyButtons();const T=CIRCLE[st.key],d=diat(T),s7=diat(T,MAJ,true),sc=scale(T),b7=flat7(T),m=relm(T);
@@ -401,6 +413,70 @@ function renderRout(){document.getElementById("rout").innerHTML=ROUT.map(([t,d],
 document.getElementById("rout").addEventListener("change",e=>{done[e.target.dataset.r]=e.target.checked;try{localStorage.setItem("bajo.rutina",JSON.stringify(done))}catch(_){}});
 document.getElementById("rreset").addEventListener("click",()=>{done={};try{localStorage.removeItem("bajo.rutina")}catch(_){}renderRout()});
 
+
+// ---------- piano (cabecera de cada lección) ----------
+const CNAME=["C","D♭","D","E♭","E","F","F♯","G","A♭","A","B♭","B"];
+const MDEG=["1","2","3","4","5","6","7"];
+function pianoData(id){
+  if(id==="triadas"){const T=TT[st.ttype],n=tnames();const d3=T.semi[3]===4?"3":"♭3",d5=T.semi[5]===7?"5":T.semi[5]===6?"♭5":"♯5";
+    return{title:`${ROOTS[st.troot][0]}${T.suf} · tríada ${T.t.toLowerCase()}`,root:pcOf(n.T),notes:[[n.T,"T"],[n[3],d3],[n[5],d5]]}}
+  if(id==="diapason"){const t=CNAME[(SPC[st.ivs]+st.ivf)%12];return{title:`Escala de ${t} mayor`,root:pcOf(t),notes:scale(t).map((n,i)=>[n,MDEG[i]])}}
+  const t=CIRCLE[st.key],sc=scale(t);
+  if(id==="pentatonicas"||id==="terceras"){const idx=[0,1,2,4,5];
+    if(id==="terceras"&&st.tview==="min"){const m=relm(t),ms=scale(m,MIN);return{title:`Pentatónica de ${m} menor`,root:pcOf(m),notes:[0,2,3,4,6].map((i,k)=>[ms[i],["1","♭3","4","5","♭7"][k]])}}
+    return{title:`Pentatónica de ${t} mayor`,root:pcOf(t),notes:idx.map((i,k)=>[sc[i],["1","2","3","5","6"][k]])}}
+  return{title:`Escala de ${t} mayor`,root:pcOf(t),notes:sc.map((n,i)=>[n,MDEG[i]])};
+}
+const WH=[0,2,4,5,7,9,11,12],BL=[[1,0],[3,1],[6,3],[8,4],[10,5]];
+function renderPiano(){const sec=document.querySelector("section.lesson.on");if(!sec)return;const box=sec.querySelector(".piano");if(!box)return;
+  const D=pianoData(sec.id),map={};D.notes.forEach(([n,d])=>map[pcOf(n)]={n,d});
+  const keyEl=(pc,x,y,w,h,black)=>{const m=map[pc%12],root=m&&pc%12===D.root,alt=m&&/[♯♭]/.test(m.n);
+    const fill=!m?(black?"#2b2b2b":"#fff"):root?"var(--red)":alt?"#1565c0":"#ffe0e0";
+    const tc=!m?"none":root||alt?"#fff":"#b71c1c";
+    let o=`<g class="k" data-pc="${pc%12}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${black?3:4}" fill="${fill}" stroke="${black?'#111':'#8a8177'}" stroke-width="1.2"/>`;
+    if(m)o+=`<text x="${x+w/2}" y="${y+h-(black?28:30)}" font-size="${black?10.5:13}" font-weight="700" fill="${tc}" text-anchor="middle">${esc(m.n)}</text><text x="${x+w/2}" y="${y+h-(black?13:12)}" font-size="${black?9.5:11}" font-weight="600" fill="${tc}" opacity=".9" text-anchor="middle">${esc(m.d)}</text>`;
+    return o+"</g>"};
+  let o="";WH.forEach((pc,i)=>o+=keyEl(pc,i*40+1,1,38,118,false));BL.forEach(([pc,i])=>o+=keyEl(pc,(i+1)*40-12,1,24,72,true));
+  box.innerHTML=`<div class="pt"><span>${esc(D.title)}</span></div><svg viewBox="0 0 322 122" role="img" aria-label="${esc(D.title)}">${o}</svg>
+   <div class="legend" style="margin:6px 0 0;font-size:12px;gap:10px 14px"><span><i class="dot" style="width:14px;height:14px;border-radius:3px;background:var(--red)"></i>Tónica</span><span><i class="dot" style="width:14px;height:14px;border-radius:3px;background:#ffe0e0;border:1px solid #c66"></i>Natural</span><span><i class="dot" style="width:14px;height:14px;border-radius:3px;background:#1565c0"></i>Alteración (♯/♭)</span><span>Toca una tecla para cambiar la tónica</span></div>`;
+  box.querySelectorAll("g.k").forEach(g=>g.addEventListener("click",()=>pickTonic(sec.id,+g.dataset.pc)));
+}
+function pickTonic(id,pc){
+  if(id==="triadas"){st.troot=ROOTS.findIndex(r=>r[1]===pc);renderTri();return}
+  if(id==="diapason"){st.ivs=0;st.ivf=((pc-4)%12+12)%12||12;drawIv();renderPiano();return}
+  if(id==="terceras"&&st.tview==="min")pc=(pc+3)%12;
+  setKey(CIRCLE.findIndex(t=>pcOf(t)===pc));
+}
+document.querySelectorAll("section.lesson").forEach(sec=>{const h=sec.querySelector("h2");const wrap=document.createElement("div");wrap.className="lhead";
+  const l=document.createElement("div");l.className="l";sec.insertBefore(wrap,h);wrap.append(l);l.append(h);
+  const nx=wrap.nextElementSibling;if(nx&&nx.matches("p.note"))l.append(nx);const p=document.createElement("div");p.className="piano";wrap.append(p)});
+
+// ---------- flor de formas (pentatónicas) ----------
+function renderFlower(){const F=pforms(),R=pcOf(CIRCLE[st.key]),sel=st.pform;
+  const P=F.map((f,i)=>{const a=(90-i*72)*Math.PI/180;return[95*Math.cos(a),-95*Math.sin(a)]});
+  const stepOf=i=>{const d=((DEG[(i+1)%5]-DEG[i])%12+12)%12;return d===2?"T":"3m"};
+  let o="";
+  F.forEach((f,i)=>{const p=P[i],q=P[(i+1)%5],mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,ang=Math.atan2(q[1]-p[1],q[0]-p[0])*180/Math.PI,len=Math.hypot(q[0]-p[0],q[1]-p[1]);
+    const out=Math.hypot(mx,my),ox=mx/out*14,oy=my/out*14,on=!sel||sel===f.k;
+    o+=`<ellipse cx="${(mx+ox).toFixed(1)}" cy="${(my+oy).toFixed(1)}" rx="${(len/2+38).toFixed(1)}" ry="46" transform="rotate(${ang.toFixed(1)} ${(mx+ox).toFixed(1)} ${(my+oy).toFixed(1)})" fill="${f.col}" fill-opacity="${sel===f.k?.22:on?.08:.03}" stroke="${f.col}" stroke-width="${sel===f.k?4:2}" stroke-opacity="${on?1:.3}"/>`});
+  F.forEach((f,i)=>{if(sel&&sel!==f.k)return;const p=P[i],q=P[(i+1)%5],l=stepOf(i);const mx=(p[0]+q[0])/2*.62,my=(p[1]+q[1])/2*.62;
+    o+=`<path d="M${p[0]*.7},${p[1]*.7} Q${mx*.5},${my*.5} ${q[0]*.7},${q[1]*.7}" fill="none" stroke="var(--ink)" stroke-width="${sel?2.4:1.4}" marker-end="url(#fa)" opacity="${sel?1:.6}"/>`+pill(mx*.72,my*.72,l)});
+  const nxt=sel?(sel%5)+1:0;
+  F.forEach((f,i)=>{const[x,y]=P[i],isS=sel===f.k,isN=nxt===f.k;
+    o+=`<g class="nd" data-pf="${f.k}" role="button" tabindex="0"><circle cx="${x}" cy="${y}" r="${isS?30:25}" fill="${isS?f.col:'var(--card)'}" stroke="${f.col}" stroke-width="${isN?4:2.5}" ${isN?'stroke-dasharray="6 4"':''}/>
+     <text x="${x}" y="${y-2}" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="700" font-size="${isS?26:22}" fill="${isS?'#fff':f.col}" text-anchor="middle" dominant-baseline="central">${esc(f.name)}</text>
+     <text x="${x}" y="${y+(isS?20:17)}" font-size="9" font-weight="700" fill="${isS?'#fff':'var(--mute)'}" text-anchor="middle">${isN?'SIGUE':'F'+f.k}</text></g>`});
+  document.getElementById("pflower").innerHTML=`<defs><marker id="fa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>`+o;
+  const info=document.getElementById("pfinfo");
+  if(!sel){info.innerHTML=`<h3 style="margin-top:0">Ciclo de las 5 formas</h3><p>En ${esc(CIRCLE[st.key])}: ${F.map(f=>esc(f.name)).join(" → ")} → ${esc(F[0].name)} (8va). Cada pétalo es una forma; se superpone con la siguiente porque comparten notas.</p><p class="note">Toca una nota del círculo para ver qué forma sigue y cuánto se sube.</p>`;return}
+  const f=F[sel-1],g=F[sel%5],pv=F[(sel+3)%5],l=stepOf(sel-1),[a,b]=f.fr[1],[c]=g.fr[1];
+  info.innerHTML=`<h3 style="margin-top:0;color:${f.col}">Forma ${f.k} · ${esc(f.name)}</h3>
+   <p><b>Sigue:</b> <span style="color:${g.col};font-weight:700">Forma ${g.k} · ${esc(g.name)}</span>, que parte <span class="pill ${l==="T"?"t":"m"}">${l}</span> más arriba (${l==="T"?2:3} trastes): en la cuerda A pasa de ${esc(f.name)} (traste ${a}) a ${esc(g.name)} (traste ${c>a?c:c+12}).</p>
+   <p><b>Viene de:</b> <span style="color:${pv.col};font-weight:700">Forma ${pv.k} · ${esc(pv.name)}</span>.</p>
+   <p class="note">La nota derecha de la forma ${f.k} en cada cuerda es la izquierda de la forma ${g.k}: por eso los pétalos se tocan.</p>
+   <div class="fnav"><button class="btn" type="button" data-pf="${pv.k}">◀ Forma ${pv.k}</button><button class="btn" type="button" data-pf="${g.k}">Forma ${g.k} ▶</button></div>`;
+}
+
 // ---------- eventos ----------
 function setKey(i){st.key=i;st.pform=0;try{localStorage.setItem("bajo.key",i)}catch(e){}renderAll()}
 document.addEventListener("click",e=>{const t=e.target.closest("[data-k],[data-pf],[data-tt],[data-tr],[data-ts],[data-tv],[data-st],[data-qt]");if(!t)return;const D=t.dataset;
@@ -410,12 +486,12 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-k],[data-p
   else if("ts" in D){st.tshape=st.tshape===D.ts?"":D.ts;renderTri()}
   else if("tv" in D){st.tview=D.tv;renderTer()}else if("st" in D){st.tstr=+D.st;renderTer()}
   else if("qt" in D){st.qt=D.qt;renderQt();newQ()}});
-document.addEventListener("keydown",e=>{const c=e.target.closest&&e.target.closest(".card.click");if(c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();c.click()}});
+document.addEventListener("keydown",e=>{const c=e.target.closest&&e.target.closest(".card.click,g.nd");if(c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();c.click()}});
 document.getElementById("tlab").addEventListener("change",e=>{st.tlab=e.target.value;renderTri()});
 document.getElementById("pblue").addEventListener("change",e=>{st.pblue=e.target.checked;renderPenta()});
 document.getElementById("pdeg").addEventListener("change",e=>{st.pdeg=e.target.checked;renderPenta()});
 function renderAll(){const id=(document.querySelector("section.lesson.on")||{}).id;
-  if(id==="diapason")drawIv();if(id==="circulo")drawWheel();if(id==="triadas")renderTri();if(id==="pentatonicas")renderPenta();if(id==="terceras")renderTer();if(id==="armonia")renderArm();}
+  if(id==="diapason")drawIv();if(id==="circulo")drawWheel();if(id==="triadas")renderTri();if(id==="pentatonicas")renderPenta();if(id==="terceras")renderTer();if(id==="armonia")renderArm();renderPiano();}
 renderQt();newQ();renderRout();route();
 }
 </script>
